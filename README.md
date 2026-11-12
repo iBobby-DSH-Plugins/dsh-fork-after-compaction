@@ -8,7 +8,7 @@ The ordinary Turn-tail branch action cuts at `turn/end`, which can precede a man
 
 ## Compatibility
 
-Verified: DSH 0.2.2-rc.1 (source review and automated checks); Desktop testing has not been completed.
+Verified: DSH 0.2.2-rc.2 (source review, automated checks, and isolated Web checks). A successful compaction produced a seeded ordinary fork at `compaction/end`; the fork retained root Profile tools and continued a conversation using a local model fixture. Desktop testing has not been completed.
 
 ## Install
 
