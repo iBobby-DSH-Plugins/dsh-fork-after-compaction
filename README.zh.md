@@ -8,13 +8,13 @@
 
 ## 兼容性
 
-已验证：DSH 0.2.2-rc.2（源码、自动化及隔离 Web 检查）。成功压缩后从 `compaction/end` 创建了 seeded 普通分叉，保留根会话 Profile 工具，并使用本地模型夹具完成续聊。尚未完成 Desktop 实测。
+已验证：DSH 0.3.0-rc.1（源码与自动化检查）。尚未完成 Desktop 实测。
 
 ## 安装
 
 Desktop 请先启动一次并完全退出，再使用应用自带 CLI 执行下列命令。
 
-使用本仓库的源码 checkout 和 Node.js 22 或更高版本，将下面的绝对路径替换成实际路径：
+使用本仓库的源码 checkout 和 Node.js `^24.22.3 || >=26.13.1`，将下面的绝对路径替换成实际路径：
 
 ```sh
 dsh plugin --profile desktop add "link:/absolute/path/to/dsh-fork-after-compaction"

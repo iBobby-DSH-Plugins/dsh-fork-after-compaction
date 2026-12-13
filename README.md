@@ -8,13 +8,13 @@ The ordinary Turn-tail branch action cuts at `turn/end`, which can precede a man
 
 ## Compatibility
 
-Verified: DSH 0.2.2-rc.2 (source review, automated checks, and isolated Web checks). A successful compaction produced a seeded ordinary fork at `compaction/end`; the fork retained root Profile tools and continued a conversation using a local model fixture. Desktop testing has not been completed.
+Verified with DSH 0.3.0-rc.1 through source review and automated checks. Desktop testing is pending.
 
 ## Install
 
 For Desktop, launch the app once, quit it, and run the command below with its bundled CLI.
 
-Use a checkout of this repository and Node.js 22 or later. Replace the absolute path with your checkout path:
+Use a checkout of this repository and Node.js `^24.22.3 || >=26.13.1`. Replace the absolute path with your checkout path:
 
 ```sh
 dsh plugin --profile desktop add "link:/absolute/path/to/dsh-fork-after-compaction"

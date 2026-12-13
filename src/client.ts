@@ -56,7 +56,7 @@ interface RowProps {
     }) => boolean,
   ) => boolean
 }
-type ElementRef = React.RefObject<HTMLElement>
+type ElementRef = React.RefObject<HTMLElement | null>
 
 import { createPortal } from 'react-dom'
 import { primitives } from './client-contract.js'
@@ -785,7 +785,7 @@ function CompactionUsageDialog({
   provider: string | null
   model: string | null
   t: Translator
-  panelRef: React.RefObject<HTMLDivElement>
+  panelRef: React.RefObject<HTMLDivElement | null>
   pos: React.CSSProperties | null
 }) {
   const promptTokens = usage.totalTokens - usage.outputTokens
