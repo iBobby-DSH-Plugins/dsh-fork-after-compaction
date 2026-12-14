@@ -8,7 +8,7 @@ The ordinary Turn-tail branch action cuts at `turn/end`, which can precede a man
 
 ## Compatibility
 
-Verified with DSH 0.3.0-rc.1 through source review and automated checks. Desktop testing is pending.
+Verified with DSH 0.3.0-rc.2 through source review and automated checks. Desktop testing is pending.
 
 ## Install
 
