@@ -31,3 +31,7 @@ Use `web` instead of `desktop` for a standalone Web profile. Restart the corresp
 - The row and dialog follow native hover, keyboard, clock and narrow-screen behavior. The plugin derives them from committed events and does not write session events.
 
 [Development and statusbar integration](docs/DEVELOPMENT.md)
+
+## License
+
+Original code and documentation in this repository are licensed under [MITNC-1.0](LICENSE). Portions adapted from DeepSeek Harness remain under the MIT License; see [third-party and license scope](THIRD_PARTY_NOTICES.md).

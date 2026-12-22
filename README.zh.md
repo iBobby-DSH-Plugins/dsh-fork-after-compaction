@@ -31,3 +31,7 @@ dsh plugin --profile desktop add "link:/absolute/path/to/dsh-fork-after-compacti
 - 操作行和弹窗遵循原生悬停、键盘、时间和窄屏行为；根据已提交事件派生，不写入会话事件。
 
 [开发与状态栏集成（英文）](docs/DEVELOPMENT.md)
+
+## 许可
+
+本仓库原创代码与文档采用 [MITNC-1.0](LICENSE)。改编自 DeepSeek Harness 的部分继续采用 MIT 许可，详见[第三方及许可声明](THIRD_PARTY_NOTICES.md)。
