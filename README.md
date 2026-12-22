@@ -1,37 +1,31 @@
-# Fork After Compaction
+# 压缩后分叉
 
-[English](README.md) | [简体中文](README.zh.md)
+简体中文 · [English](https://github.com/iBobby-DSH-Plugins/dsh-fork-after-compaction/blob/main/README.en.md)
 
-Adds an action row below each successful DSH context compaction: copy its summary, fork at that compaction, view summarizer token usage, and show its completion time.
+从压缩完成的位置另开会话，直接沿用压缩摘要。
 
-The ordinary Turn-tail branch action cuts at `turn/end`, which can precede a manual compaction. This plugin forks at `compaction/end`, so the new session inherits the compacted checkpoint. Content produced after that compaction is intentionally excluded.
+![压缩记录下的复制、分叉与用量按钮](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-fork-after-compaction/main/docs/images/checkpoint.webp)
 
-## Compatibility
+已验证 DSH 0.3.0-rc.4 的源码、自动化检查及隔离 Web 加载，尚未在该版 Desktop 实测。
 
-Verified with DSH 0.3.0-rc.4 through source review and automated checks. Desktop testing is pending.
+插件声明的 Node.js 版本范围 `>=22`
 
-## Install
+## 安装与使用
 
-For Desktop, launch the app once, quit it, and run the command below with its bundled CLI.
+在 DSH Desktop 的「插件 → 添加插件 → Git 仓库」中粘贴以下地址，安装后完全退出并重新打开 DSH。
 
-Use a checkout of this repository and Node.js `^24.22.3 || >=26.13.1`. Replace the absolute path with your checkout path:
-
-```sh
-dsh plugin --profile desktop add "link:/absolute/path/to/dsh-fork-after-compaction"
+```text
+https://github.com/iBobby-DSH-Plugins/dsh-fork-after-compaction.git
 ```
 
-Use `web` instead of `desktop` for a standalone Web profile. Restart the corresponding DSH process and reload its UI. This private `@local/dsh-fork-after-compaction` bundle is installed from the checkout, rather than a published npm package.
+在成功的压缩记录下点击分叉按钮，也可以复制摘要、查看压缩时间和 Token 用量。
 
-## Use and limits
+## 新会话保留什么？
 
-- Failed or still-running compactions have no action row. Older compactions appear when their transcript page is loaded.
-- The row uses DSH's own fork action and is hidden without `session/fork` access.
-- Usage shows the summarizer's cache-read / uncached-input / output buckets. Both input and output must be valid for a usage pill; an omitted cache bucket counts as zero. The dialog can also show reported cache-write usage.
-- `dsh-statusbar-config` can format the usage label; without it, the row supplies its own fallback.
-- The row and dialog follow native hover, keyboard, clock and narrow-screen behavior. The plugin derives them from committed events and does not write session events.
+例如，完成 A → 手动压缩 → 继续做 B。此时从压缩点分叉，新会话包含 A 的压缩结果，不包含 B。普通回合末尾的分叉点可能早于手动压缩。
 
-[Development and statusbar integration](docs/DEVELOPMENT.md)
+压缩失败、记录尚未加载或缺少 `session/fork` 权限时不显示操作行。[与状态栏增强联用](https://github.com/iBobby-DSH-Plugins/dsh-fork-after-compaction/blob/main/docs/DEVELOPMENT.md)
 
-## License
+## 来源与许可
 
-Original code and documentation in this repository are licensed under [MITNC-1.0](LICENSE). Portions adapted from DeepSeek Harness remain under the MIT License; see [third-party and license scope](THIRD_PARTY_NOTICES.md).
+iBobby 的原创代码和文档采用 [MITNC-1.0](LICENSE)。改编自 DeepSeek Harness 的部分保留 [MIT 许可](https://github.com/iBobby-DSH-Plugins/dsh-fork-after-compaction/blob/main/THIRD_PARTY_NOTICES.md)。
