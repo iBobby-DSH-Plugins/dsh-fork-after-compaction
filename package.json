@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-fork-after-compaction",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Adds a Fork action below every compacted context marker so a new session starts from the compacted history.",
