@@ -42,6 +42,7 @@ declare module '@deepseek-ai/dsh-client-ui-chat/client' {
   }
 }
 type Row = PositionedNode & {
+  groupTree: 'turn'
   data: RowData
   location: ReturnType<typeof contextLocation>
 }
@@ -515,6 +516,8 @@ function buildViewNode(context: ConversationNodeContext<State>): Row | null {
     kind: KIND,
     id: context.id,
     target: 'chat',
+    // Keep actions available when Chat folds the surrounding process steps.
+    groupTree: 'turn',
     anchorSeq: end.event.seq + 0.1,
     location: contextLocation(context),
     visibility: 'visible',

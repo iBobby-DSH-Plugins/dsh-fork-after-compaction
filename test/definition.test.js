@@ -215,6 +215,7 @@ test('one completed compaction becomes one action row at compaction/end', () => 
   const { definition } = mount()
   const node = nodeFor(definition, [startEvent(10, 'c-1'), summaryEvent(11, 'c-1'), endEvent(13, 'c-1')])
   assert.equal(node.kind, 'fork-after-compaction')
+  assert.equal(node.groupTree, 'turn', 'the action row stays outside folded steps')
   assert.equal(node.target, 'chat')
   assert.equal(node.visibility, 'visible')
   assert.deepEqual(node.data, {

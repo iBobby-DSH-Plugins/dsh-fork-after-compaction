@@ -6,7 +6,7 @@ Start a new conversation from a completed compaction and carry its summary forwa
 
 ![Copy, fork and usage controls below a checkpoint](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-fork-after-compaction/main/docs/images/checkpoint.webp)
 
-DSH 0.3.0-rc.4 verified by source review, automated checks and isolated Web loading. Desktop testing on this version is pending.
+DSH 0.4.0-rc.1 verified by source review, automated checks and isolated Web loading. Desktop testing on this version is pending.
 
 Plugin Node.js range `>=22`
 
